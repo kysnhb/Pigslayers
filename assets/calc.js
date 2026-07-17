@@ -23,10 +23,15 @@
     : s < 86400 ? (s / 3600).toFixed(1) + "시간"
     : (s / 86400).toFixed(1) + "일";
 
-  // ---------- [검증] 성장 값 ----------
+  // ---------- 성장 값 ----------
+  // 스크린샷 실측으로 기존 공식(value + valueAdd×Σ)이 반증됨:
+  //   공격력 Lv.5 실측 = 7 (레벨당 +1). 기존 공식은 600을 냄 → 폐기.
+  // 교정: 구간(band)이 있는 스탯은 [기본값 + Σ구간AddValue]. 공격력은 실측 기울기(+1/Lv)와 일치.
+  //   구간이 없는 스탯(치명타율/치명타공격력)은 [Value + ValueAdd×Lv] — 실측과 일치(0.2%/Lv).
+  const DEFAULT = { Damage: 1, Health: 10, HealthRecovery: 1 };  // GROWTH_DEFAULT_*
   function growthValue(g, lv) {
     lv = Math.max(0, Math.min(lv, g.maxLevel));
-    if (!g.bands || !g.bands.length) return g.value + g.valueAdd * lv;
+    if (!g.bands || !g.bands.length) return g.value + g.valueAdd * lv;   // 치명타 계열 (검증됨)
     let total = 0, done = 0;
     for (const b of g.bands) {
       if (lv <= done) break;
@@ -34,7 +39,7 @@
       if (n > 0) { total += n * b.addValue; done += n; }
     }
     if (lv > done) total += (lv - done) * g.bands[g.bands.length - 1].addValue;
-    return g.value + g.valueAdd * total;
+    return (DEFAULT[g.stat] || 0) + total;   // 공격력 실측 캘리브 (체력 계열은 오차 가능 — 미확정)
   }
 
   // ---------- [확정] 로열 포스 ----------
