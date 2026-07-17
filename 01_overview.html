@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게임 소개서 · 피그 슬레이어즈 분석</title>
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<div class="topbar"><div class="wrap"><div class="brand">피그 슬레이어즈<em>ANALYSIS</em></div><nav class="topnav"><a href="index.html">표지</a><a href="01_overview.html" class="on">소개</a><a href="02_content.html">콘텐츠</a><a href="03_content_flow.html">흐름</a><a href="04_currency.html">재화</a><a href="05_currency_flow.html">순환</a><a href="06_growth.html">성장</a><a href="07_dungeon.html">던전</a><a href="08_events.html">이벤트</a><a href="09_bm.html">수익화</a><a href="10_market.html">시장</a><a href="11_assets.html">아트</a><a href="12_tech.html">기술</a><a href="13_tables.html">테이블</a><a href="14_method.html">방법</a></nav></div></div>
+<main><div class="wrap">
+
+<p class="eyebrow">01 · Overview</p>
+<h1>게임 소개서</h1>
+<p class="lead">PigSlayers는 <strong>돼지 사냥</strong>을 소재로 한 2D 픽셀아트 방치형 RPG입니다.
+왕국의 영웅들이 자동으로 전투하며 스테이지를 오르고, 그 사이 축적된 재화로 성장을 반복하는 구조입니다.</p>
+
+<h2>한 줄 정의</h2>
+<div class="card">
+<p style="font-size:17px;color:var(--tx);margin:0">
+“<strong>돼지 테마 픽셀 방치형 RPG</strong> — 자동 전투로 50층의 스테이지를 오르며,
+<strong>10개 하단 탭</strong>에 걸친 성장·수집·던전·이벤트 콘텐츠를 순환시키는 게임”
+</p>
+</div>
+
+<h2>장르 좌표</h2>
+<div class="tw"><table><thead><tr><th>축</th><th>값</th><th>근거</th></tr></thead><tbody><tr><td>코어 장르</td><td><span class="chip gold">방치형 RPG (Idle RPG)</span></td><td>자동 전투 · 오프라인 보상 · 무한 성장 축</td></tr><tr><td>아트</td><td><span class="chip">2D 픽셀아트</span></td><td>스프라이트 4,678장, 프레임 애니메이션 기반</td></tr><tr><td>시점</td><td><span class="chip">횡스크롤 사이드뷰</span></td><td>StageMap_* 오브젝트 · EdgeCollider2D 92개</td></tr><tr><td>테마</td><td><span class="chip ruby">돼지/동화풍 판타지</span></td><td>MonsterKind 59종 중 다수가 Pig 계열</td></tr><tr><td>플랫폼</td><td><span class="chip">Android (모바일)</span></td><td>arm64-v8a + armeabi-v7a</td></tr><tr><td>과금</td><td><span class="chip violet">F2P + IAP + 광고 리워드</span></td><td>ProductID 56종 · ADType 11종</td></tr></tbody></table></div>
+
+<h2>핵심 루프</h2>
+<div class="card">
+<p style="margin:0 0 10px"><strong>전투(자동) → 재화 획득 → 성장 투자 → 더 높은 스테이지 → 반복</strong></p>
+<p style="margin:0">
+여기에 <strong>3개의 가속 장치</strong>가 붙습니다.
+<span class="chip jade">축복(Bless)</span> 5종은 데미지·체력·골드·경험치·채굴에 배수를 걸고,
+<span class="chip sky">던전</span> 8종은 특정 재화를 집중 수급하며,
+<span class="chip orange">광고/결제</span>는 이 사이클의 대기시간을 줄입니다.
+</p>
+</div>
+
+<h2>영웅과 몬스터</h2>
+<p>플레이어는 <strong>9명의 영웅</strong>(King·Queen·Prince·Princess·PigKing·Captain·Reaper·BlueMermaid·PinkMermaid)을
+운용합니다. <code>EntityType</code>에 <code>StageMasterHero</code>와 <code>StageHero</code>가 분리돼 있어,
+<strong>대표 영웅 1명 + 서브 영웅 편성</strong> 구조로 <span class="chip orange">추정</span>됩니다.</p>
+<div class="gal"><div class="gc"><div class="box"><img src="img/monster/PigKnight.png" alt="PigKnight" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">PigKnight</div></div><div class="gc"><div class="box"><img src="img/monster/PigWizard.png" alt="PigWizard" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">PigWizard</div></div><div class="gc"><div class="box"><img src="img/monster/PigBomb.png" alt="PigBomb" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">PigBomb</div></div><div class="gc"><div class="box"><img src="img/monster/PigIndian.png" alt="PigIndian" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">PigIndian</div></div><div class="gc"><div class="box"><img src="img/monster/Anubis.png" alt="Anubis" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">Anubis</div></div><div class="gc"><div class="box"><img src="img/monster/Genie.png" alt="Genie" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">Genie</div></div><div class="gc"><div class="box"><img src="img/monster/YetiSword.png" alt="YetiSword" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">YetiSword</div></div><div class="gc"><div class="box"><img src="img/monster/Crabby.png" alt="Crabby" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">Crabby</div></div><div class="gc"><div class="box"><img src="img/monster/PigCowKing.png" alt="PigCowKing" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">PigCowKing</div></div><div class="gc"><div class="box"><img src="img/monster/BigPigThanos.png" alt="BigPigThanos" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">BigPigThanos</div></div><div class="gc"><div class="box"><img src="img/monster/DevilCow.png" alt="DevilCow" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">DevilCow</div></div><div class="gc"><div class="box"><img src="img/monster/BigBear.png" alt="BigBear" style="width:70px;height:70px;object-fit:contain;image-rendering:pixelated;vertical-align:middle"></div><div class="n">BigBear</div></div></div>
+<p class="small">몬스터 59종 중 일부. 일반 돼지 병종 → 지역 보스(아누비스·예티·지니) → 대형 보스(PigCow·BigPig·천사/악마) 순으로 체급이 나뉩니다.</p>
+
+<h2>글로벌 준비 상태</h2>
+<p>텍스트 테이블이 <strong>5개 언어</strong>로 분리돼 있습니다 — 한국어·영어·일본어·러시아어·중국어(번체).
+채팅 채널에 <code>KR_Free</code>와 <code>Server1~4_Free</code>가 정의된 것으로 보아
+<strong>한국 우선 출시 후 서버 확장</strong>을 염두에 둔 구성으로 <span class="chip orange">추정</span>됩니다.</p>
+<div class="tw"><table><thead><tr><th>언어</th><th>파일</th><th>크기</th></tr></thead><tbody><tr><td>한국어</td><td><code>bansheegz_database_locale_ko.bytes</code></td><td>58.4 KB</td></tr><tr><td>러시아어</td><td><code>..._locale_ru.bytes</code></td><td>56.6 KB</td></tr><tr><td>일본어</td><td><code>..._locale_ja.bytes</code></td><td>48.9 KB</td></tr><tr><td>영어</td><td><code>..._locale_en.bytes</code></td><td>42.6 KB</td></tr><tr><td>중국어(번체)</td><td><code>..._locale_zhcht.bytes</code></td><td>41.0 KB</td></tr></tbody></table></div>
+<div class="note">한국어 파일이 가장 큰 것은 <strong>원본 기준 언어가 한국어</strong>임을 시사합니다.
+게임 코드의 원본 경로도 <code>Assets/01_Script/DataTable/DataTable.cs</code>로 한국 개발 프로젝트 구조입니다.</div>
+
+<div class="pager"><a href="index.html">← 표지 · 목차</a><a href="02_content.html">콘텐츠 구성도 →</a></div>
+</div></main>
+<footer><div class="wrap">
+피그 슬레이어즈 APK 역분석 리포트 · 생성 2026-07-17 · 내부 참고용<br>
+<span class="small">본문 수치는 클라이언트 APK에서 추출한 값이며, 서버 제어 값은 포함되지 않습니다.
+폰트는 게임 원본(둥근모꼴·경기천년제목·Orbitron), 컬러는 The CNM 팔레트를 사용했습니다.</span>
+</div></footer>
+
+<div class="hi-progress" id="hiProgress">
+  <ul class="bar" id="hiBar">
+    <li class="dot" onclick="location.href='index.html'"><span class="tip">표지</span></li><li class="dot" onclick="location.href='01_overview.html'"><span class="tip">소개</span></li><li class="dot" onclick="location.href='02_content.html'"><span class="tip">콘텐츠</span></li><li class="dot" onclick="location.href='03_content_flow.html'"><span class="tip">흐름</span></li><li class="dot" onclick="location.href='04_currency.html'"><span class="tip">재화</span></li><li class="dot" onclick="location.href='05_currency_flow.html'"><span class="tip">순환</span></li><li class="dot" onclick="location.href='06_growth.html'"><span class="tip">성장</span></li><li class="dot" onclick="location.href='07_dungeon.html'"><span class="tip">던전</span></li><li class="dot" onclick="location.href='08_events.html'"><span class="tip">이벤트</span></li><li class="dot" onclick="location.href='09_bm.html'"><span class="tip">수익화</span></li><li class="dot" onclick="location.href='10_market.html'"><span class="tip">시장</span></li><li class="dot" onclick="location.href='11_assets.html'"><span class="tip">아트</span></li><li class="dot" onclick="location.href='12_tech.html'"><span class="tip">기술</span></li><li class="dot" onclick="location.href='13_tables.html'"><span class="tip">테이블</span></li><li class="dot" onclick="location.href='14_method.html'"><span class="tip">방법</span></li>
+    <li class="current" id="hiCurrent" style="left:calc(7.1429% - 3.14px + 12px)">
+      <div class="mascot"><img src="img/hero/PigKing.png" alt=""></div>
+      <span class="point"></span>
+    </li>
+  </ul>
+</div>
+<script>
+(function(){
+  // 도트의 실제 좌표에 마스코트를 정렬 (폭이 바뀌어도 맞도록)
+  function place(){
+    var bar=document.getElementById('hiBar'), cur=document.getElementById('hiCurrent');
+    if(!bar||!cur) return;
+    var dots=bar.querySelectorAll('.dot');
+    if(!dots.length) return;
+    var d=dots[1];
+    var x=d.offsetLeft + d.offsetWidth/2 - cur.offsetWidth/2;
+    cur.style.left=x+'px';
+  }
+  window.addEventListener('load',place);
+  window.addEventListener('resize',place);
+  place();
+})();
+</script>
+</body></html>
